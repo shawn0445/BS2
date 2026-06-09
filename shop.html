@@ -35,9 +35,22 @@
         .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
         /* Shop Hero */
-        .shop-hero { width: 100vw; padding: 10rem 6rem 4rem; background: linear-gradient(135deg, var(--bg-paper) 0%, #fff 100%); border-bottom: 1px solid rgba(0,0,0,0.08); }
+        /* .shop-hero { width: 100vw; padding: 10rem 6rem 4rem; background: linear-gradient(135deg, var(--bg-paper) 0%, #fff 100%),url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop') center/cover fixed; border-bottom: 1px solid rgba(0,0,0,0.08); }
         .shop-hero h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1rem; }
-        .shop-hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; }
+        .shop-hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; } */
+
+        .shop-hero {
+            width: 100vw;
+            /* Example: Using a relevant butcher/food image URL */
+            background: linear-gradient(rgba(10,10,10,0.5), rgba(10,10,10,0.7)), url('images/butcherSHOP.png') center/cover fixed;
+            padding: 10rem 6rem 4rem;
+            /* Removed the original gradient background */
+            /* background: linear-gradient(135deg, var(--bg-paper) 0%, #fff 100%); */
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            color: #fff; /* Ensure text color is light for contrast */
+        }
+        .shop-hero h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1rem; }
+        .shop-hero p { font-size: 1.15rem; color: rgba(255, 255, 255, 0.85); max-width: 600px; } /* Adjusted text color */
 
         /* Shop Layout */
         .shop-layout { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; padding: 4rem 6rem 6rem; }
@@ -298,7 +311,7 @@
                 <div class="product-card" data-aos="fade-up" data-aos-delay="250">
                     <div class="product-image">
                         <span class="product-badge">New</span>
-                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2070&auto=format&fit=crop" alt="Tomahawk">
+                        <img src="images/tomahawk.png" alt="Tomahawk">
                         <div class="quick-add add-to-cart-btn" data-name="Bone-In Tomahawk">+ Quick Add</div>
                     </div>
                     <div class="product-details">
@@ -311,7 +324,7 @@
 
                 <div class="product-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5e?q=80&w=2070&auto=format&fit=crop" alt="Ground Beef">
+                        <img src="images/groundbeef.png" alt="Ground Beef">
                         <div class="quick-add add-to-cart-btn" data-name="Ground Beef">+ Quick Add</div>
                     </div>
                     <div class="product-details">
@@ -338,7 +351,7 @@
 
                 <div class="product-card" data-aos="fade-up" data-aos-delay="400">
                     <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1602158572529-3b9411b78769?q=80&w=2070&auto=format&fit=crop" alt="Pork">
+                        <img src="images/porkchop.png" alt="Pork">
                         <div class="quick-add add-to-cart-btn" data-name="Heritage Pork Chop">+ Quick Add</div>
                     </div>
                     <div class="product-details">

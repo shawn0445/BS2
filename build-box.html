@@ -32,11 +32,23 @@
         .btn-cart:hover { background: #fff; color: var(--butcher-red); transform: translateY(-2px); }
         .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
-        .builder-hero { width: 100vw; padding: 8rem 6rem 4rem; background: linear-gradient(135deg, var(--bg-paper) 0%, #fff 100%); }
-        .builder-hero h1 { font-size: clamp(2.5rem, 4vw, 4rem); margin-bottom: 1rem; }
-        .builder-hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; }
+        /* UPDATED: Builder Hero with Background Image */
+        .builder-hero { 
+            width: 100vw; 
+            padding: 10rem 6rem 6rem; 
+            /* Replace the URL below with your actual generated image path if saved locally, 
+               or use the direct link if hosting online. Using a placeholder meat crate image here. */
+            background: linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.8)), url('images/buildbox.png') center/cover no-repeat;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 60vh;
+        }
+        .builder-hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 1.5rem; color: #fff; }
+        .builder-hero p { font-size: 1.25rem; color: rgba(255,255,255,0.9); max-width: 650px; line-height: 1.7; }
 
-        .builder-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; padding: 2rem 6rem 6rem; }
+        .builder-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; padding: 4rem 6rem 6rem; }
         .step-card { background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; position: relative; }
         .step-card:hover { border-color: rgba(200,16,46,0.3); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
         .step-card.selected { border-color: var(--butcher-red); background: rgba(200,16,46,0.05); }
@@ -117,31 +129,32 @@
 
         /* Tablet Responsive */
         @media (max-width: 1200px) {
-            .top-navbar { padding: 1.2rem 2rem; } /* Reduce navbar padding */
-            .builder-hero, .builder-grid { padding: 6rem 4rem 4rem; } /* Reduce padding */
-            .builder-grid { gap: 2rem; } /* Reduce gap */
-            .step-card { padding: 1.25rem; } /* Reduce card padding */
-            .summary-panel { padding: 1.5rem; } /* Reduce panel padding */
+            .top-navbar { padding: 1.2rem 2rem; }
+            .builder-hero { padding: 8rem 4rem 5rem; min-height: 50vh; }
+            .builder-grid { padding: 4rem 4rem; gap: 2rem; }
+            .step-card { padding: 1.25rem; }
+            .summary-panel { padding: 1.5rem; }
         }
 
         /* Mobile Responsive */
         @media (max-width: 991px) {
-            .top-navbar { padding: 1rem 1.5rem; } /* Further reduce navbar padding */
-            .builder-hero, .builder-grid { padding: 4rem 2rem 2rem; } /* Reduce padding */
-            .builder-grid { grid-template-columns: 1fr; gap: 2rem; } /* Single column layout */
-            .summary-panel { position: relative; top: 0; margin-top: 2rem; } /* Make panel static */
-            footer { padding: 3rem 2rem 2rem; } /* Reduce footer padding */
-            .row.g-5 > div { margin-bottom: 2rem; } /* Ensure footer columns stack nicely */
+            .top-navbar { padding: 1rem 1.5rem; }
+            .builder-hero { padding: 6rem 2rem 4rem; min-height: 40vh; }
+            .builder-grid { padding: 3rem 2rem; grid-template-columns: 1fr; gap: 2rem; }
+            .summary-panel { position: relative; top: 0; margin-top: 2rem; }
+            footer { padding: 3rem 2rem 2rem; }
+            .row.g-5 > div { margin-bottom: 2rem; }
         }
 
         /* Small Mobile */
         @media (max-width: 575.98px) {
-             .builder-hero, .builder-grid { padding: 3rem 1.5rem 1.5rem; } /* Further reduce padding */
-             .builder-hero h1 { font-size: clamp(2rem, 6vw, 2.5rem); } /* Smaller title */
-             .builder-hero p { font-size: 1rem; } /* Smaller text */
-             .step-card { padding: 1rem; } /* Smaller card padding */
-             .summary-panel { padding: 1.25rem; } /* Smaller panel padding */
-             footer { padding: 2.5rem 1.5rem 1.5rem; } /* Further reduce footer padding */
+             .builder-hero { padding: 5rem 1.5rem 3rem; }
+             .builder-hero h1 { font-size: clamp(2rem, 6vw, 2.5rem); }
+             .builder-hero p { font-size: 1rem; }
+             .builder-grid { padding: 2rem 1.5rem; }
+             .step-card { padding: 1rem; }
+             .summary-panel { padding: 1.25rem; }
+             footer { padding: 2.5rem 1.5rem 1.5rem; }
         }
     </style>
 </head>
@@ -167,7 +180,7 @@
 
     <header class="builder-hero">
         <h1 data-aos="fade-right">Build Your Perfect Box</h1>
-        <p data-aos="fade-right" data-aos-delay="100">Curate your monthly delivery. Choose your cuts, set your frequency, and save up to 20%.</p>
+        <p data-aos="fade-right" data-aos-delay="100">Curate your monthly delivery. Choose your cuts, set your frequency, and save up to 20% on premium ethically-sourced meats.</p>
     </header>
 
     <section class="builder-grid">
