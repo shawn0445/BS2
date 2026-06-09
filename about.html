@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | ButcherShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-paper: #F4F1EA; --text-dark: #1A1A1A; --text-muted: #5A5A5A; --butcher-red: #C8102E; --wood-tone: #8B7355; }
+        * { box-sizing: border-box; }
+        /* ADDED: Margin to account for fixed navbar */
+        body { font-family: 'Inter', sans-serif; background: var(--bg-paper); color: var(--text-dark); overflow-x: hidden; margin: 0; line-height: 1.6; margin-top: 80px; }
+        h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+
+        /* Shared Nav */
+        .top-navbar { background: var(--bg-paper); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1.2rem 3rem; position: fixed; width: 100%; top: 0; z-index: 1050; transition: all 0.3s ease; }
+        .top-navbar .navbar-brand { font-size: 1.8rem; font-weight: 700; color: var(--text-dark) !important; }
+        .top-navbar .nav-link { color: var(--text-dark) !important; font-weight: 500; font-size: 1.05rem; margin: 0 20px; transition: color 0.3s ease; }
+        .top-navbar .nav-link:hover { color: #fff !important; }
+        .top-navbar .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled { background: var(--text-dark); padding: 1rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .top-navbar.scrolled .navbar-brand { color: #fff !important; }
+        .top-navbar.scrolled .nav-link { color: rgba(255,255,255,0.8) !important; }
+        .top-navbar.scrolled .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar .navbar-toggler { border-color: var(--text-dark); }
+        .top-navbar .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .top-navbar.scrolled .navbar-toggler { border-color: #fff;}
+        .top-navbar.scrolled .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .btn-cart { background: var(--butcher-red); color: #fff; border-radius: 50px; padding: 10px 24px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease; text-decoration: none; }
+        .btn-cart:hover { background: #fff; color: var(--butcher-red); transform: translateY(-2px); }
+        .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; }
+
+        /* About Hero - Full width image */
+        .about-hero { width: 100vw; min-height: 80vh; background: linear-gradient(rgba(10,10,10,0.5), rgba(10,10,10,0.7)), url('https://images.unsplash.com/photo-1551028150-64b9f398f678?q=80&w=2070&auto=format&fit=crop') center/cover fixed; display: flex; align-items: center; padding: 0 6rem; color: #fff; }
+        .about-hero h1 { font-size: clamp(3rem, 6vw, 6rem); margin-bottom: 1rem; line-height: 1; }
+        .about-hero h1 span { color: var(--butcher-red); font-style: italic; }
+        .about-hero p { font-size: 1.25rem; max-width: 600px; opacity: 0.9; }
+
+        /* Story Section */
+        .story-section { width: 100vw; padding: 8rem 6rem; background: #fff; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .story-grid.reverse { grid-template-columns: 1fr 1fr; }
+        .story-grid .eyebrow { color: var(--butcher-red); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; display: block; }
+        .story-grid h2 { font-size: clamp(2.2rem, 3.5vw, 3.5rem); margin-bottom: 1.5rem; line-height: 1.1; }
+        .story-grid p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8; }
+        .story-image { height: 500px; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
+        .story-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Timeline */
+        .timeline-section { width: 100vw; padding: 8rem 6rem; background: var(--text-dark); color: #fff; }
+        .timeline-section h2 { font-size: 3.5rem; margin-bottom: 4rem; text-align: center; color: #fff; }
+        .timeline-section h2 span { color: var(--butcher-red); }
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; padding: 2rem 0; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.15); transform: translateX(-50%); }
+        .timeline-item { position: relative; margin-bottom: 4rem; display: flex; align-items: center; }
+        .timeline-item:nth-child(odd) { flex-direction: row; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-item .content { width: 45%; padding: 1.5rem 2rem; }
+        .timeline-item .year { font-family: 'Fraunces', serif; font-size: 3rem; color: var(--butcher-red); line-height: 1; margin-bottom: 0.5rem; display: block; }
+        .timeline-item h4 { font-size: 1.4rem; margin-bottom: 0.5rem; color: #fff; }
+        .timeline-item p { color: rgba(255,255,255,0.7); margin: 0; }
+        .timeline-item .dot { position: absolute; left: 50%; top: 30px; width: 18px; height: 18px; background: var(--butcher-red); border: 4px solid var(--text-dark); border-radius: 50%; transform: translateX(-50%); z-index: 2; }
+
+        /* Team Section */
+        .team-section { width: 100vw; padding: 8rem 6rem; background: var(--bg-paper); }
+        .team-section h2 { font-size: 3.5rem; margin-bottom: 1rem; text-align: center; }
+        .team-section > p { text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto 4rem; font-size: 1.1rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+        .team-card { background: #fff; border-radius: 12px; overflow: hidden; transition: all 0.4s ease; text-align: center; }
+        .team-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .team-card img { width: 100%; height: 320px; object-fit: cover; }
+        .team-card .info { padding: 1.5rem; }
+        .team-card h4 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .team-card .role { color: var(--butcher-red); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.8rem; display: block; }
+        .team-card p { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+
+        /* Values Section */
+        .values-section { width: 100vw; padding: 8rem 6rem; background: #fff; }
+        .values-section h2 { font-size: 3.5rem; text-align: center; margin-bottom: 4rem; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; }
+        .value-card { padding: 2.5rem 2rem; background: var(--bg-paper); border-radius: 12px; border-left: 4px solid var(--butcher-red); transition: all 0.3s ease; }
+        .value-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .value-card i { font-size: 2.5rem; color: var(--butcher-red); margin-bottom: 1rem; display: block; }
+        .value-card h4 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+        .value-card p { color: var(--text-muted); margin: 0; line-height: 1.7; }
+
+        /* Updated Footer Styles */
+        footer { width: 100vw; background: var(--text-dark); color: #fff; padding: 6rem 6rem 3rem; position: relative; }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--butcher-red), var(--wood-tone), var(--butcher-red));
+        }
+        footer h4 { font-size: 2rem; margin-bottom: 1.5rem; color: #fff; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; padding: 8px 0; transition: all 0.2s ease; font-size: 1rem; }
+        footer a:hover { color: #fff; padding-left: 10px; }
+        footer h6 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--butcher-red); margin-bottom: 2rem; font-weight: 600; }
+
+        .newsletter-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--butcher-red);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+        }
+
+        .btn-primary-custom {
+            background: var(--butcher-red);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            text-decoration: none;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--butcher-red-dark);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(200, 16, 46, 0.25);
+        }
+
+        /* White hamburger icon for dark backgrounds */
+        .navbar-toggler {
+            border-color: rgba(255,255,255,0.2);
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 1200px) {
+            .top-navbar { padding: 1.2rem 2rem; } /* Reduce navbar padding */
+            .about-hero, .story-section, .timeline-section, .team-section, .values-section { padding: 6rem 4rem; } /* Reduce padding */
+            .story-grid { gap: 3rem; } /* Adjust gap */
+            .story-image { height: 400px; } /* Adjust image height */
+            .timeline-item .content { width: 40%; padding: 1rem 1.5rem; } /* Adjust content width and padding */
+            .timeline-item .year { font-size: 2.5rem; } /* Adjust year size */
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .top-navbar { padding: 1rem 1.5rem; } /* Further reduce navbar padding */
+            .about-hero, .story-section, .timeline-section, .team-section, .values-section { padding: 5rem 2rem; } /* Reduce padding */
+            .story-grid, .story-grid.reverse { grid-template-columns: 1fr; gap: 3rem; } /* Single column layout */
+            .timeline::before { left: 20px; } /* Move timeline line */
+            .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; padding-left: 50px; } /* Stack items */
+            .timeline-item .content { width: 100%; text-align: left; } /* Full width content */
+            .timeline-item .dot { left: 20px; } /* Move dot */
+            .story-image { height: 350px; } /* Adjust image height */
+            .team-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; } /* Adjust team grid */
+            .value-card { padding: 2rem 1.5rem; } /* Adjust value card padding */
+            footer { padding: 3rem 2rem 2rem; } /* Reduce footer padding */
+            .row.g-5 > div { margin-bottom: 2rem; } /* Ensure footer columns stack nicely */
+        }
+
+        /* Small Mobile */
+        @media (max-width: 575.98px) {
+             .about-hero, .story-section, .timeline-section, .team-section, .values-section { padding: 4rem 1.5rem; } /* Further reduce padding */
+             .about-hero h1 { font-size: clamp(2rem, 6vw, 3rem); } /* Smaller title */
+             .about-hero p { font-size: 1.1rem; } /* Smaller text */
+             .timeline-section h2 { font-size: 2.5rem; } /* Smaller section title */
+             .timeline-item .year { font-size: 2rem; } /* Smaller year */
+             .timeline-item h4 { font-size: 1.2rem; } /* Smaller event title */
+             .team-card img { height: 280px; } /* Smaller team image */
+             .values-section h2 { font-size: 2.5rem; } /* Smaller section title */
+             .value-card { padding: 1.5rem 1rem; } /* Smaller card padding */
+             footer { padding: 2.5rem 1.5rem 1.5rem; } /* Further reduce footer padding */
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">ButcherShop.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link"  href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link"  href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link"  href="aging-room.html">Aging Room</a></li>
+                    <li class="nav-item"><a class="nav-link"  href="build-box.html">Build a Box</a></li>
+                    <li class="nav-item"><a class="nav-link"  href="farmers.html">Our Farmers</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-cart"><i class="bi bi-bag-fill"></i> Cart <span class="cart-badge-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="about-hero">
+        <div data-aos="fade-up">
+            <h1>A Legacy<br>of the <span>Craft.</span></h1>
+            <p>Three generations of butchers dedicated to the art of whole-animal utilization, regenerative farming, and uncompromising quality.</p>
+        </div>
+    </header>
+
+    <section class="story-section">
+        <div class="story-grid">
+            <div data-aos="fade-right">
+                <span class="eyebrow">Our Origin</span>
+                <h2>Where tradition meets intention.</h2>
+                <p>In 1985, our grandfather opened a small shop on Elm Street with a single mission: to honor the animal by wasting nothing and delivering only the finest cuts to the families of our neighborhood.</p>
+                <p>Four decades later, that mission has evolved but never wavered. We've grown from a single storefront to a nationwide network of farms, aging rooms, and delivery routes — but every steak is still cut by hand, by people who know the craft.</p>
+            </div>
+            <div class="story-image" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1551028150-64b9f398f678?q=80&w=2070&auto=format&fit=crop" alt="Our story">
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <h2 data-aos="fade-up">Four Decades of <span>Mastery.</span></h2>
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-up">
+                <div class="content" style="text-align:right;">
+                    <span class="year">1985</span>
+                    <h4>The First Shop</h4>
+                    <p>Grandfather opens the original storefront on Elm Street, serving the neighborhood with hand-cut, locally-sourced beef.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="content">
+                    <span class="year">1998</span>
+                    <h4>The Aging Room</h4>
+                    <p>We build our first climate-controlled dry-aging room, becoming one of the first artisan butchers to offer 45-day aged cuts to the public.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="content" style="text-align:right;">
+                    <span class="year">2012</span>
+                    <h4>Farm Partnerships</h4>
+                    <p>We begin direct partnerships with regenerative farms across the country, eliminating middlemen and guaranteeing ethical sourcing.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+            <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="content">
+                    <span class="year">2026</span>
+                    <h4>The Next Chapter</h4>
+                    <p>Today, we deliver premium cuts nationwide while preserving every tradition that made us who we are. The craft continues.</p>
+                </div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <h2 data-aos="fade-up">Meet the Masters</h2>
+        <p data-aos="fade-up" data-aos-delay="100">The hands behind every cut. Our team combines decades of experience with an uncompromising commitment to craft.</p>
+        <div class="team-grid">
+            <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" alt="Marco">
+                <div class="info">
+                    <h4>Marco DeLuca</h4>
+                    <span class="role">Master Butcher</span>
+                    <p>30 years of whole-animal mastery. Trained in Florence under Maestro Bianchi.</p>
+                </div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop" alt="Elena">
+                <div class="info">
+                    <h4>Elena Park</h4>
+                    <span class="role">Head of Aging</span>
+                    <p>Oversees our 45 and 60-day aging programs. Former chef at a Michelin-starred restaurant.</p>
+                </div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop" alt="James">
+                <div class="info">
+                    <h4>James Holloway</h4>
+                    <span class="role">Farm Liaison</span>
+                    <p>Visits every partner farm quarterly. Ensures our sourcing standards remain uncompromised.</p>
+                </div>
+            </div>
+            <div class="team-card" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" alt="Sofia">
+                <div class="info">
+                    <h4>Sofia Martinez</h4>
+                    <span class="role">Culinary Director</span>
+                    <p>Creates our recipes and cutting guides. Trained at Le Cordon Bleu Paris.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <h2 data-aos="fade-up">Our Principles</h2>
+        <div class="values-grid">
+            <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="bi bi-tree"></i>
+                <h4>Regenerative</h4>
+                <p>Every partner farm practices rotational grazing, rebuilding topsoil and sequestering carbon with every herd rotation.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-hand-index-thumb"></i>
+                <h4>Whole-Animal</h4>
+                <p>We honor the animal by utilizing every part. From premium cuts to stocks, sausages, and charcuterie — nothing is wasted.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="bi bi-eye"></i>
+                <h4>Radical Transparency</h4>
+                <p>Trace any cut back to its farm of origin. We publish our partner list, pricing, and practices for full accountability.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="bi bi-hourglass-split"></i>
+                <h4>Time as Ingredient</h4>
+                <p>We never rush aging or curing. Time is our most valuable tool — and we respect it at every step of the process.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <h4>ButcherShop.</h4>
+                <p style="color: rgba(255,255,255,0.6); max-width: 350px; line-height: 1.8;">Redefining the standard of premium protein through precision, patience, and provenance. Delivered fresh to your door.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Shop</h6>
+                <ul class="list-unstyled">
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="build-box.html">Subscriptions</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Merchandise</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="farmers.html">Our Farmers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="contact.html">Shipping Info</a></li>
+                    <li><a href="contact.html">Returns</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Stay Updated</h6>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem;">Get recipes and exclusive offers.</p>
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button class="btn-primary-custom w-100 justify-content-center" style="padding: 12px;">Subscribe</button>
+            </div>
+        </div>
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+        <div class="d-flex justify-content-between align-items-center" style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+            <span>&copy; 2026 ButcherShop. All rights reserved.</span>
+            <div class="d-flex gap-4">
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Privacy Policy</a>
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 80, duration: 700 });
+        const nav = document.querySelector('.top-navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+    </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | ButcherShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-paper: #F4F1EA; --text-dark: #1A1A1A; --text-muted: #5A5A5A; --butcher-red: #C8102E; --wood-tone: #8B7355; }
+        * { box-sizing: border-box; }
+        /* ADDED: Margin to account for fixed navbar */
+        body { font-family: 'Inter', sans-serif; background: var(--bg-paper); color: var(--text-dark); overflow-x: hidden; margin: 0; line-height: 1.6; margin-top: 80px; }
+        h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+
+        /* Shared Nav */
+        .top-navbar { background: var(--bg-paper); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 1.2rem 3rem; position: fixed; width: 100%; top: 0; z-index: 1050; transition: all 0.3s ease; }
+        .top-navbar .navbar-brand { font-size: 1.8rem; font-weight: 700; color: var(--text-dark) !important; }
+        .top-navbar .nav-link { color: var(--text-dark) !important; font-weight: 500; font-size: 1.05rem; margin: 0 20px; transition: color 0.3s ease; }
+        .top-navbar .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled { background: var(--text-dark); padding: 1rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .top-navbar.scrolled .navbar-brand { color: #fff !important; }
+        .top-navbar.scrolled .nav-link { color: rgba(255,255,255,0.8) !important; }
+        .top-navbar.scrolled .nav-link:hover { color: #fff !important; }
+        .top-navbar.scrolled .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar .navbar-toggler { border-color: var(--text-dark); }
+        .top-navbar .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .top-navbar.scrolled .navbar-toggler { border-color: #fff;}
+        .top-navbar.scrolled .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .btn-cart { background: var(--butcher-red); color: #fff; border-radius: 50px; padding: 10px 24px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease; text-decoration: none; }
+        .btn-cart:hover { background: #fff; color: var(--butcher-red); transform: translateY(-2px); }
+        .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; }
+
+        /* Contact Hero */
+        .contact-hero { width: 100vw; padding: 10rem 6rem 4rem; background: linear-gradient(135deg, var(--bg-paper) 0%, #fff 100%); }
+        .contact-hero h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1rem; }
+        .contact-hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; }
+
+        /* Split Layout */
+        .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding: 4rem 6rem 6rem; }
+
+        /* Info Side */
+        .contact-info h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+        .info-item { display: flex; gap: 1.2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .info-item:last-child { border-bottom: none; }
+        .info-icon { width: 48px; height: 48px; background: var(--butcher-red); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.3rem; }
+        .info-item h4 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .info-item p, .info-item a { color: var(--text-muted); margin: 0; text-decoration: none; transition: color 0.2s; }
+        .info-item a:hover { color: var(--butcher-red); }
+
+        /* Location Cards */
+        .locations-wrap { padding: 0 6rem 6rem; }
+        .locations-wrap h2 { font-size: 2.5rem; margin-bottom: 2.5rem; }
+        .locations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .location-card { background: #fff; padding: 2rem; border-radius: 12px; border: 1px solid rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .location-card:hover { border-color: var(--butcher-red); transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .location-card h4 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--butcher-red); }
+        .location-card p { color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .location-card .hours { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem; }
+
+        /* Form Side */
+        .contact-form-wrap { background: #fff; padding: 3rem; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.08); height: fit-content; }
+        .contact-form-wrap h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .contact-form-wrap > p { color: var(--text-muted); margin-bottom: 2rem; }
+        .form-field { margin-bottom: 1.5rem; }
+        .form-field label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 14px 16px; border: 1px solid rgba(0,0,0,0.12); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1rem; transition: all 0.2s; background: #fff; }
+        .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: var(--butcher-red); box-shadow: 0 0 0 3px rgba(200,16,46,0.1); }
+        .form-field textarea { resize: vertical; min-height: 120px; }
+        .submit-btn { background: var(--butcher-red); color: #fff; border: none; padding: 16px 32px; border-radius: 8px; font-weight: 600; font-size: 1rem; width: 100%; cursor: pointer; transition: all 0.3s ease; }
+        .submit-btn:hover { background: var(--butcher-red-dark); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(200,16,46,0.25); }
+        .submit-btn.success { background: #28a745; }
+
+        /* FAQ */
+        .faq-section { width: 100vw; padding: 6rem; background: #fff; }
+        .faq-section h2 { font-size: 3rem; text-align: center; margin-bottom: 3rem; }
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.1); padding: 1.5rem 0; cursor: pointer; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; }
+        .faq-question i { color: var(--butcher-red); transition: transform 0.3s ease; }
+        .faq-item.active .faq-question i { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-top 0.3s ease; color: var(--text-muted); line-height: 1.7; }
+        .faq-item.active .faq-answer { max-height: 300px; margin-top: 1rem; }
+
+        /* Updated Footer Styles */
+        footer { width: 100vw; background: var(--text-dark); color: #fff; padding: 6rem 6rem 3rem; position: relative; }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--butcher-red), var(--wood-tone), var(--butcher-red));
+        }
+        footer h4 { font-size: 2rem; margin-bottom: 1.5rem; color: #fff; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; padding: 8px 0; transition: all 0.2s ease; font-size: 1rem; }
+        footer a:hover { color: #fff; padding-left: 10px; }
+        footer h6 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--butcher-red); margin-bottom: 2rem; font-weight: 600; }
+
+        .newsletter-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--butcher-red);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+        }
+
+        .btn-primary-custom {
+            background: var(--butcher-red);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            text-decoration: none;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--butcher-red-dark);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(200, 16, 46, 0.25);
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 1200px) {
+            .top-navbar { padding: 1.2rem 2rem; } /* Reduce navbar padding */
+            .contact-hero, .contact-split, .locations-wrap, .faq-section { padding-left: 4rem; padding-right: 4rem; } /* Reduce padding */
+            .contact-split { gap: 3rem; } /* Adjust gap */
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .top-navbar { padding: 1rem 1.5rem; } /* Further reduce navbar padding */
+            .contact-hero, .contact-split, .locations-wrap, .faq-section { padding-left: 2rem; padding-right: 2rem; } /* Reduce padding */
+            .contact-split { grid-template-columns: 1fr; gap: 3rem; } /* Single column layout */
+            .locations-grid { grid-template-columns: 1fr; } /* Single column locations */
+            footer { padding: 3rem 2rem 2rem; } /* Reduce footer padding */
+            .row.g-5 > div { margin-bottom: 2rem; } /* Ensure footer columns stack nicely */
+        }
+
+        /* Small Mobile */
+        @media (max-width: 575.98px) {
+             .contact-hero, .contact-split, .locations-wrap, .faq-section { padding-left: 1.5rem; padding-right: 1.5rem; } /* Further reduce padding */
+             .contact-hero h1 { font-size: clamp(2rem, 6vw, 2.5rem); } /* Smaller title */
+             .contact-hero p { font-size: 1rem; } /* Smaller text */
+             .contact-form-wrap { padding: 2rem; } /* Smaller form wrapper padding */
+             .faq-section { padding: 4rem 1.5rem; } /* Adjust FAQ padding */
+             footer { padding: 2.5rem 1.5rem 1.5rem; } /* Further reduce footer padding */
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">ButcherShop.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aging-room.html">Aging Room</a></li>
+                    <li class="nav-item"><a class="nav-link" href="build-box.html">Build a Box</a></li>
+                    <li class="nav-item"><a class="nav-link" href="farmers.html">Our Farmers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-cart"><i class="bi bi-bag-fill"></i> Cart <span class="cart-badge-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="contact-hero">
+        <div data-aos="fade-up">
+            <h1>Get in Touch</h1>
+            <p>Questions about our cuts, custom orders, or wholesale? We'd love to hear from you. Our team responds within one business day.</p>
+        </div>
+    </header>
+
+    <section class="contact-split">
+        <div class="contact-info" data-aos="fade-right">
+            <h2>Reach Us Directly</h2>
+            <div class="info-item">
+                <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+                <div>
+                    <h4>Phone</h4>
+                    <a href="tel:+15551234567">(555) 123-4567</a>
+                    <p>Mon–Fri, 9am–6pm EST</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
+                <div>
+                    <h4>Email</h4>
+                    <a href="mailto:hello@butchershop.com">hello@butchershop.com</a>
+                    <p>We respond within 24 hours</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                <div>
+                    <h4>Live Chat</h4>
+                    <p>Available on every page during business hours. Average response: 3 minutes.</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="bi bi-instagram"></i></div>
+                <div>
+                    <h4>Social</h4>
+                    <a href="#">@butchershop</a> on Instagram, X, and Facebook</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-wrap" data-aos="fade-left">
+            <h3>Send Us a Message</h3>
+            <p>Fill out the form below and we'll be in touch shortly.</p>
+            <form id="contact-form">
+                <div class="form-field">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="topic">Topic</label>
+                    <select id="topic">
+                        <option>General Inquiry</option>
+                        <option>Custom Order</option>
+                        <option>Wholesale / Restaurant</option>
+                        <option>Subscription Question</option>
+                        <option>Press / Media</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Tell us how we can help..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="locations-wrap">
+        <h2 data-aos="fade-up">Visit Our Boutiques</h2>
+        <div class="locations-grid">
+            <div class="location-card" data-aos="fade-up" data-aos-delay="100">
+                <h4>Flagship — SoHo</h4>
+                <p><strong>142 Spring Street</strong></p>
+                <p>New York, NY 10012</p>
+                <div class="hours">
+                    <div>Mon–Sat: 9am – 8pm</div>
+                    <div>Sun: 10am – 6pm</div>
+                </div>
+            </div>
+            <div class="location-card" data-aos="fade-up" data-aos-delay="200">
+                <h4>West Coast — Venice</h4>
+                <p><strong>825 Washington Blvd</strong></p>
+                <p>Venice, CA 90291</p>
+                <div class="hours">
+                    <div>Mon–Sat: 10am – 7pm</div>
+                    <div>Sun: 11am – 5pm</div>
+                </div>
+            </div>
+            <div class="location-card" data-aos="fade-up" data-aos-delay="300">
+                <h4>Midwest — Fulton Market</h4>
+                <p><strong>910 W Randolph St</strong></p>
+                <p>Chicago, IL 60607</p>
+                <div class="hours">
+                    <div>Mon–Sat: 9am – 8pm</div>
+                    <div>Sun: 10am – 6pm</div>
+                </div>
+            </div>
+            <div class="location-card" data-aos="fade-up" data-aos-delay="400">
+                <h4>South — East Austin</h4>
+                <p><strong>1102 E 6th Street</strong></p>
+                <p>Austin, TX 78702</p>
+                <div class="hours">
+                    <div>Mon–Sat: 10am – 8pm</div>
+                    <div>Sun: 11am – 5pm</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 data-aos="fade-up">Frequently Asked</h2>
+        <div class="faq-list">
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-question">How is my order shipped? <i class="bi bi-plus-lg"></i></div>
+                <div class="faq-answer">Every order is vacuum-sealed, packed with dry ice, and shipped in insulated coolers via FedEx Priority Overnight. Orders placed before 2pm EST ship same day.</div>
+            </div>
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+                <div class="faq-question">What is your return policy? <i class="bi bi-plus-lg"></i></div>
+                <div class="faq-answer">We stand behind every cut. If you're not completely satisfied, contact us within 24 hours of delivery for a full replacement or refund. No questions asked.</div>
+            </div>
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="faq-question">Do you offer custom cuts or whole animals? <i class="bi bi-plus-lg"></i></div>
+                <div class="faq-answer">Yes. For custom butchery, whole animal purchases, or restaurant-scale orders, email wholesale@butchershop.com or call our concierge team directly at (555) 123-4567.</div>
+            </div>
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
+                <div class="faq-question">Can I pause or cancel my subscription? <i class="bi bi-plus-lg"></i></div>
+                <div class="faq-answer">Absolutely. Manage your subscription anytime from your account dashboard — pause, skip, modify, or cancel with one click. No commitments, no fees.</div>
+            </div>
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="faq-question">Where do you deliver? <i class="bi bi-plus-lg"></i></div>
+                <div class="faq-answer">We ship nationwide to the contiguous United States. Hawaii and Alaska orders are available with expedited shipping at checkout. International shipping coming soon.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <h4>ButcherShop.</h4>
+                <p style="color: rgba(255,255,255,0.6); max-width: 350px; line-height: 1.8;">Redefining the standard of premium protein through precision, patience, and provenance. Delivered fresh to your door.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Shop</h6>
+                <ul class="list-unstyled">
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="build-box.html">Subscriptions</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Merchandise</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="farmers.html">Our Farmers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="contact.html">Shipping Info</a></li>
+                    <li><a href="contact.html">Returns</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Stay Updated</h6>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem;">Get recipes and exclusive offers.</p>
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button class="btn-primary-custom w-100 justify-content-center" style="padding: 12px;">Subscribe</button>
+            </div>
+        </div>
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+        <div class="d-flex justify-content-between align-items-center" style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+            <span>&copy; 2026 ButcherShop. All rights reserved.</span>
+            <div class="d-flex gap-4">
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Privacy Policy</a>
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 80, duration: 700 });
+        const nav = document.querySelector('.top-navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Form Submit
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const orig = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = '✓ Message Sent';
+                btn.classList.add('success');
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.classList.remove('success');
+                    btn.disabled = false;
+                    this.reset();
+                }, 2500);
+            }, 1200);
+        });
+    </script>
+</body>
+</html>

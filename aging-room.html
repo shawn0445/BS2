@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Aging Room | ButcherShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #F4F1EA;
+            --text-dark: #1A1A1A;
+            --text-muted: #5A5A5A;
+            --butcher-red: #C8102E;
+            --butcher-red-dark: #9A0C23;
+            --wood-tone: #8B7355;
+        }
+        * { box-sizing: border-box; }
+        /* ADDED: Margin to account for fixed navbar */
+        body { font-family: 'Inter', sans-serif; background: var(--bg-paper); color: var(--text-dark); overflow-x: hidden; margin: 0; line-height: 1.6; margin-top: 80px; }
+        h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+
+        /* Shared Nav */
+        .top-navbar { background: var(--bg-paper); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 1.2rem 3rem; position: fixed; width: 100%; top: 0; z-index: 1050; transition: all 0.3s ease; }
+        .top-navbar .navbar-brand { font-size: 1.8rem; font-weight: 700; color: var(--text-dark) !important; }
+        .top-navbar .nav-link { color: var(--text-dark); font-weight: 500; font-size: 1.05rem; margin: 0 20px; transition: color 0.3s ease; }
+        .top-navbar .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled { background: var(--text-dark); padding: 1rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .top-navbar.scrolled .navbar-brand { color: #fff !important; }
+        .top-navbar.scrolled .nav-link { color: rgba(255,255,255,0.8) !important; }
+        .top-navbar.scrolled .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar .navbar-toggler { border-color: var(--text-dark); }
+        .top-navbar .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .top-navbar.scrolled .navbar-toggler { border-color: #fff;}
+        .top-navbar.scrolled .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .btn-cart { background: var(--butcher-red); color: #fff; border-radius: 50px; padding: 10px 24px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease; text-decoration: none; }
+        .btn-cart:hover { background: #fff; color: var(--butcher-red); transform: translateY(-2px); }
+        .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        /* Aging Room Specific */
+        .aging-hero { width: 100vw; min-height: 70vh; background: linear-gradient(rgba(10,10,10,0.7), rgba(10,10,10,0.85)), url('https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?q=80&w=2070&auto=format&fit=crop') center/cover fixed; display: flex; align-items: center; padding: 0 6rem; color: #fff; }
+        .aging-hero h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1rem; }
+        .aging-hero p { font-size: 1.2rem; max-width: 600px; opacity: 0.85; margin-bottom: 2rem; }
+        
+        .aging-grid { width: 100vw; padding: 6rem; background: #0f0f0f; }
+        .aging-card { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.4s ease; }
+        .aging-card:hover { border-color: var(--butcher-red); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(200,16,46,0.15); }
+        .aging-card .badge-scarcity { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--butcher-red); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .aging-card h3 { color: #fff; font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .aging-card .meta { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1.5rem; display: flex; gap: 1rem; }
+        .progress-wrap { background: rgba(255,255,255,0.1); height: 6px; border-radius: 3px; margin-bottom: 1rem; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--butcher-red), #ff6b6b); border-radius: 3px; transition: width 1s ease; }
+        .countdown { font-family: 'Fraunces', serif; font-size: 1.4rem; color: #fff; margin-bottom: 1.5rem; }
+        .btn-reserve { background: transparent; border: 2px solid var(--butcher-red); color: #fff; padding: 12px 28px; border-radius: 4px; font-weight: 600; transition: all 0.3s ease; width: 100%; }
+        .btn-reserve:hover { background: var(--butcher-red); color: #fff; }
+
+        /* Updated Footer Styles */
+        footer { width: 100vw; background: var(--text-dark); color: #fff; padding: 6rem 6rem 3rem; position: relative; }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--butcher-red), var(--wood-tone), var(--butcher-red));
+        }
+        footer h4 { font-size: 2rem; margin-bottom: 1.5rem; color: #fff; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; padding: 8px 0; transition: all 0.2s ease; font-size: 1rem; }
+        footer a:hover { color: #fff; padding-left: 10px; }
+        footer h6 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--butcher-red); margin-bottom: 2rem; font-weight: 600; }
+
+        .navbar-toggler {
+            border-color: rgba(255,255,255,0.2);
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+                
+        .newsletter-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--butcher-red);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+        }
+        
+        .btn-primary-custom {
+            background: var(--butcher-red);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            text-decoration: none;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--butcher-red-dark);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(200, 16, 46, 0.25);
+        }
+        
+        /* Tablet Responsive */
+        @media (max-width: 1200px) {
+            .top-navbar { padding: 1.2rem 2rem; } /* Reduce navbar padding */
+            .aging-hero, .aging-grid { padding: 6rem 4rem; } /* Reduce padding */
+            .aging-card { padding: 1.5rem; } /* Reduce card padding */
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .top-navbar { padding: 1rem 1.5rem; } /* Further reduce navbar padding */
+            .aging-hero, .aging-grid { padding: 4rem 2rem; } /* Reduce padding */
+            .aging-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; } /* Single column layout */
+            .aging-card .meta { flex-direction: column; gap: 0.5rem; } /* Stack meta info */
+            footer { padding: 3rem 2rem 2rem; } /* Reduce footer padding */
+            .row.g-5 > div { margin-bottom: 2rem; } /* Ensure footer columns stack nicely */
+        }
+
+        /* Small Mobile */
+        @media (max-width: 575.98px) {
+             .aging-hero, .aging-grid { padding: 3rem 1.5rem; } /* Further reduce padding */
+             .aging-hero h1 { font-size: clamp(2rem, 6vw, 2.5rem); } /* Smaller title */
+             .aging-hero p { font-size: 1rem; } /* Smaller text */
+             .aging-card { padding: 1.25rem; } /* Smaller card padding */
+             .countdown { font-size: 1.2rem; } /* Smaller countdown */
+             footer { padding: 2.5rem 1.5rem 1.5rem; } /* Further reduce footer padding */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">ButcherShop.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="aging-room.html">Aging Room</a></li>
+                    <li class="nav-item"><a class="nav-link" href="build-box.html">Build a Box</a></li>
+                    <li class="nav-item"><a class="nav-link" href="farmers.html">Our Farmers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-cart"><i class="bi bi-bag-fill"></i> Cart <span class="cart-badge-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="aging-hero">
+        <div data-aos="fade-up">
+            <h1>The Aging Room</h1>
+            <p>Reserve premium cuts while they're still developing flavor. Limited quantities. Countdown to perfection.</p>
+        </div>
+    </header>
+
+    <section class="aging-grid">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="aging-card">
+                    <span class="badge-scarcity">Only 4 Left</span>
+                    <h3>Dry-Aged Ribeye</h3>
+                    <div class="meta"><span>45-Day Cycle</span> • <span>BMS 8</span></div>
+                    <div class="progress-wrap"><div class="progress-bar-fill" style="width: 78%"></div></div>
+                    <div class="countdown" data-ready="2026-06-20T18:00:00">Ready in: --d --h --m</div>
+                    <button class="btn-reserve add-to-cart-btn">Reserve Cut • $89</button>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="aging-card">
+                    <span class="badge-scarcity">Only 2 Left</span>
+                    <h3>Bone-In Striploin</h3>
+                    <div class="meta"><span>30-Day Cycle</span> • <span>BMS 7</span></div>
+                    <div class="progress-wrap"><div class="progress-bar-fill" style="width: 62%"></div></div>
+                    <div class="countdown" data-ready="2026-06-15T14:00:00">Ready in: --d --h --m</div>
+                    <button class="btn-reserve add-to-cart-btn">Reserve Cut • $74</button>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="aging-card">
+                    <span class="badge-scarcity">Selling Fast</span>
+                    <h3>Whole Tenderloin</h3>
+                    <div class="meta"><span>28-Day Cycle</span> • <span>BMS 9</span></div>
+                    <div class="progress-wrap"><div class="progress-bar-fill" style="width: 88%"></div></div>
+                    <div class="countdown" data-ready="2026-06-12T10:00:00">Ready in: --d --h --m</div>
+                    <button class="btn-reserve add-to-cart-btn">Reserve Cut • $110</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <h4>ButcherShop.</h4>
+                <p style="color: rgba(255,255,255,0.6); max-width: 350px; line-height: 1.8;">Redefining the standard of premium protein through precision, patience, and provenance. Delivered fresh to your door.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Shop</h6>
+                <ul class="list-unstyled">
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="build-box.html">Subscriptions</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Merchandise</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="farmers.html">Our Farmers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="contact.html">Shipping Info</a></li>
+                    <li><a href="contact.html">Returns</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Stay Updated</h6>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem;">Get recipes and exclusive offers.</p>
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button class="btn-primary-custom w-100 justify-content-center" style="padding: 12px;">Subscribe</button>
+            </div>
+        </div>
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+        <div class="d-flex justify-content-between align-items-center" style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+            <span>&copy; 2026 ButcherShop. All rights reserved.</span>
+            <div class="d-flex gap-4">
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Privacy Policy</a>
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 80, duration: 700 });
+        
+        // Scroll Header
+        const nav = document.querySelector('.top-navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+        // Countdown Timers
+        document.querySelectorAll('.countdown').forEach(el => {
+            const target = new Date(el.dataset.ready).getTime();
+            const update = () => {
+                const now = Date.now();
+                const diff = target - now;
+                if (diff <= 0) { el.textContent = 'Ready Now'; return; }
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                el.textContent = `Ready in: ${d}d ${h}h ${m}m`;
+            };
+            update();
+            setInterval(update, 60000);
+        });
+
+        // Cart Logic
+        let cartCount = 0;
+        const badge = document.querySelector('.cart-badge-count');
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartCount++;
+                badge.textContent = cartCount;
+                badge.style.transform = 'scale(1.4)';
+                setTimeout(() => badge.style.transform = 'scale(1)', 200);
+                const orig = this.innerHTML;
+                this.innerHTML = 'Reserved <i class="bi bi-check-lg"></i>';
+                this.style.background = '#28a745';
+                this.style.borderColor = '#28a745';
+                setTimeout(() => { this.innerHTML = orig; this.style.background = ''; this.style.borderColor = ''; }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

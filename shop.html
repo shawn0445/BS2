@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | ButcherShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-paper: #F4F1EA; --text-dark: #1A1A1A; --text-muted: #5A5A5A; --butcher-red: #C8102E; --wood-tone: #8B7355; --sage: #6B8E6B; }
+        * { box-sizing: border-box; }
+        /* ADDED: Margin to account for fixed navbar */
+        body { font-family: 'Inter', sans-serif; background: var(--bg-paper); color: var(--text-dark); overflow-x: hidden; margin: 0; line-height: 1.6; margin-top: 80px; } 
+        h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+
+        /* Shared Nav */
+        .top-navbar { background: var(--bg-paper); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 1.2rem 3rem; position: fixed; width: 100%; top: 0; z-index: 1050; transition: all 0.3s ease; }
+        .top-navbar .navbar-brand { font-size: 1.8rem; font-weight: 700; color: var(--text-dark) !important; }
+        .top-navbar .nav-link { color: var(--text-dark) !important; font-weight: 500; font-size: 1.05rem; margin: 0 20px; transition: color 0.3s ease; }
+        .top-navbar .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled { background: var(--text-dark); padding: 1rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .top-navbar.scrolled .navbar-brand { color: #fff !important; }
+        .top-navbar.scrolled .nav-link { color: rgba(255,255,255,0.8) !important; }
+        .top-navbar.scrolled .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar .navbar-toggler { border-color: var(--text-dark); }
+        .top-navbar .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .top-navbar.scrolled .navbar-toggler { border-color: #fff;}
+        .top-navbar.scrolled .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}        
+        .btn-cart { background: var(--butcher-red); color: #fff; border-radius: 50px; padding: 10px 24px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease; text-decoration: none; }
+        .btn-cart:hover { background: #fff; color: var(--butcher-red); transform: translateY(-2px); }
+        .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        /* Shop Hero */
+        .shop-hero { width: 100vw; padding: 10rem 6rem 4rem; background: linear-gradient(135deg, var(--bg-paper) 0%, #fff 100%); border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .shop-hero h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1rem; }
+        .shop-hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; }
+
+        /* Shop Layout */
+        .shop-layout { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; padding: 4rem 6rem 6rem; }
+        
+        /* Filters Sidebar */
+        .filters-sidebar { position: sticky; top: 100px; height: fit-content; background: #fff; border-radius: 12px; padding: 2rem; border: 1px solid rgba(0,0,0,0.08); }
+        .filter-group { margin-bottom: 2rem; }
+        .filter-group h5 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 1rem; font-weight: 600; }
+        .filter-option { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; color: var(--text-dark); transition: color 0.2s; }
+        .filter-option:hover { color: var(--butcher-red); }
+        .filter-option input[type="checkbox"] { accent-color: var(--butcher-red); width: 16px; height: 16px; }
+        .price-range { width: 100%; accent-color: var(--butcher-red); }
+        .price-label { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+        /* Products Header */
+        .products-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+        .results-count { color: var(--text-muted); }
+        .sort-select { background: #fff; border: 1px solid rgba(0,0,0,0.15); padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; min-width: 200px; }
+
+        /* Product Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
+        .product-card { background: #fff; border-radius: 12px; overflow: hidden; transition: all 0.4s ease; position: relative; border: 1px solid rgba(0,0,0,0.05); }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .product-image { position: relative; overflow: hidden; height: 260px; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .product-card:hover .product-image img { transform: scale(1.08); }
+        .product-badge { position: absolute; top: 12px; left: 12px; background: var(--butcher-red); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .product-badge.sage { background: var(--sage); }
+        .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(26,26,26,0.95); color: #fff; padding: 12px; text-align: center; font-weight: 600; font-size: 0.9rem; transform: translateY(100%); transition: transform 0.3s ease; cursor: pointer; }
+        .product-card:hover .quick-add { transform: translateY(0); }
+        .quick-add:hover { background: var(--butcher-red); }
+        .product-details { padding: 1.25rem; }
+        .product-category { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+        .product-name { font-size: 1.15rem; margin-bottom: 0.3rem; }
+        .product-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--butcher-red); font-weight: 600; }
+
+        /* Shared Footer */
+        footer { width: 100vw; background: var(--text-dark); color: #fff; padding: 6rem 6rem 3rem; position: relative; }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--butcher-red), var(--wood-tone), var(--butcher-red));
+        }
+        footer h4 { font-size: 2rem; margin-bottom: 1.5rem; color: #fff; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; padding: 8px 0; transition: all 0.2s ease; font-size: 1rem; }
+        footer a:hover { color: #fff; padding-left: 10px; }
+        footer h6 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--butcher-red); margin-bottom: 2rem; font-weight: 600; }
+
+        .newsletter-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--butcher-red);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+        }
+
+        .btn-primary-custom {
+            background: var(--butcher-red);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            text-decoration: none;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--butcher-red-dark);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(200, 16, 46, 0.25);
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 1200px) {
+            .shop-hero, .shop-layout { padding: 6rem 4rem; }
+            .shop-layout { gap: 2rem; }
+            .filters-sidebar { padding: 1.5rem; }
+            .filter-group h5 { font-size: 0.75rem; }
+            .filter-option { font-size: 0.9rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+            .product-image { height: 200px; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .top-navbar { padding: 1rem 2rem; }
+            .shop-hero, .shop-layout { padding: 4rem 2rem 2rem; }
+            .shop-layout { grid-template-columns: 1fr; gap: 2rem; }
+            .filters-sidebar { position: static; top: 0; margin-bottom: 2rem; }
+            .products-header { flex-direction: column; align-items: stretch; }
+            .sort-select { min-width: 100%; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.5rem; }
+            .product-image { height: 160px; }
+            .product-details { padding: 1rem; }
+            .product-name { font-size: 1rem; }
+            .product-meta { font-size: 0.8rem; }
+            .product-price { font-size: 1.1rem; }
+            footer { padding: 3rem 2rem 2rem; }
+            .row.g-5 > div { margin-bottom: 2rem; }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 575.98px) {
+             .shop-hero, .shop-layout { padding: 3rem 1.5rem 1.5rem; }
+             .shop-hero h1 { font-size: clamp(2.5rem, 7vw, 3.5rem); }
+             .shop-hero p { font-size: 1rem; }
+             .products-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+             .product-image { height: 200px; }
+             .sort-select { padding: 8px 12px; font-size: 0.85rem; }
+             footer { padding: 2.5rem 1.5rem 1.5rem; }
+        }
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">ButcherShop.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aging-room.html">Aging Room</a></li>
+                    <li class="nav-item"><a class="nav-link" href="build-box.html">Build a Box</a></li>
+                    <li class="nav-item"><a class="nav-link" href="farmers.html">Our Farmers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-cart"><i class="bi bi-bag-fill"></i> Cart <span class="cart-badge-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="shop-hero">
+        <div data-aos="fade-up">
+            <h1>The Shop</h1>
+            <p>Hand-selected cuts from heritage breeds, ethically raised on regenerative farms. Vacuum-sealed, dry-ice packed, delivered fresh.</p>
+        </div>
+    </header>
+
+    <section class="shop-layout">
+        <!-- Filters -->
+        <aside class="filters-sidebar" data-aos="fade-right">
+            <div class="filter-group">
+                <h5>Category</h5>
+                <label class="filter-option"><input type="checkbox" checked> Beef</label>
+                <label class="filter-option"><input type="checkbox"> Pork</label>
+                <label class="filter-option"><input type="checkbox"> Poultry</label>
+                <label class="filter-option"><input type="checkbox"> Lamb</label>
+                <label class="filter-option"><input type="checkbox"> Charcuterie</label>
+            </div>
+            <div class="filter-group">
+                <h5>Cut Type</h5>
+                <label class="filter-option"><input type="checkbox"> Steaks</label>
+                <label class="filter-option"><input type="checkbox"> Roasts</label>
+                <label class="filter-option"><input type="checkbox"> Ground</label>
+                <label class="filter-option"><input type="checkbox"> Bundles</label>
+            </div>
+            <div class="filter-group">
+                <h5>Aging</h5>
+                <label class="filter-option"><input type="checkbox"> Fresh</label>
+                <label class="filter-option"><input type="checkbox"> 28-Day Dry-Aged</label>
+                <label class="filter-option"><input type="checkbox"> 45-Day Dry-Aged</label>
+                <label class="filter-option"><input type="checkbox"> 60-Day Dry-Aged</label>
+            </div>
+            <div class="filter-group">
+                <h5>Price Range</h5>
+                <input type="range" class="price-range" min="0" max="200" value="200">
+                <div class="price-label"><span>$0</span><span>$200</span></div>
+            </div>
+        </aside>
+
+        <!-- Products -->
+        <div>
+            <div class="products-header">
+                <div class="results-count" data-aos="fade-left"><strong>24</strong> products</div>
+                <select class="sort-select" data-aos="fade-left" data-aos-delay="100">
+                    <option>Sort by: Featured</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                    <option>Newest</option>
+                </select>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image">
+                        <span class="product-badge">Best Seller</span>
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpDuM_4QIRrNTkYyBwyYjpZtjp1w4ZzIs20L-LqsTRnG8Dw4Z1y5JspDKdIvHGfeCLAaI3pP14PjkafJQVZd3MC2Cy43Wnfk4sx0PmzDX4E3xZZXaTG5ivcBkCqKmD0OdKTTR9ov49wfU82eUQK_DXrsa1-Lpfy2K733FL8Y9G1IYPzclRhvb8HkjerMZcBz44hW17Jo_5u7Mb4PEzp9JFwXZMtkzy4FxS4mKyAgJ_GLrmyDaoSAT_S7KKxhDpajEidlRqzPRCP6g" alt="Wagyu Ribeye">
+                        <div class="quick-add add-to-cart-btn" data-name="Wagyu Ribeye">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Beef • Wagyu</div>
+                        <h4 class="product-name">A5 Wagyu Ribeye</h4>
+                        <div class="product-meta">14oz • BMS 9</div>
+                        <div class="product-footer"><span class="product-price">$89.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="product-image">
+                        <span class="product-badge sage">Dry-Aged</span>
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf297G0b9wo5v5EtCsrWI-7Oi8Ptjou9kCGn4Z17aCw1b7nOcRO9_SlLnGQ8jLOMXFq96YuYFHbuwWtV009YWgjnTNMYw4R8RaxZR2vA7RXB-7knFQNFqs_OKKRfv9dWwCj5Ph-CZ3m3yMXGzS4w7-SFN6Usf-yE2EEJcCK0qE4p1XgmoHPcsZr3edetCCW98qhNhiBa-0lzEhVTxs70AMBEjW2S0vpJMEudo3Ic2JjepUqoVktT-cKSvnCMluRKfuRbn3Ymoadf0" alt="Dry-Aged Ribeye">
+                        <div class="quick-add add-to-cart-btn" data-name="Dry-Aged Ribeye">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Beef • Dry-Aged</div>
+                        <h4 class="product-name">45-Day Ribeye</h4>
+                        <div class="product-meta">16oz • 45-Day Aged</div>
+                        <div class="product-footer"><span class="product-price">$42.50</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwMB6leAtFjPriKxU1eh1wWi8MA8mOzS8qpvNrp8l51bJiHXVANO8bVFSrTuzDbRtFtccODH7icx34cmZGCJg6ldYSvmL1dcoPneBmTYeb8dW7_NfbueSWASomu7cHoRJN4-cP8kURlgNjMELWaMD-3iZvOZL5jNQd4yYMdtIH-Qikq981SejucAczJMJIA5pN2sCxwlWq__dEi_Sl0IlgJ--BXR7KJ-1aGbLStstYnNDhU3zZ_PHJ6LApcQ2Zn82z-A26rOmBiEo" alt="Filet Mignon">
+                        <div class="quick-add add-to-cart-btn" data-name="Filet Mignon">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Beef • Premium</div>
+                        <h4 class="product-name">Center-Cut Filet</h4>
+                        <div class="product-meta">8oz • Prime</div>
+                        <div class="product-footer"><span class="product-price">$38.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="product-image">
+                        <span class="product-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=2070&auto=format&fit=crop" alt="Tomahawk">
+                        <div class="quick-add add-to-cart-btn" data-name="Bone-In Tomahawk">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Beef • Bone-In</div>
+                        <h4 class="product-name">Bone-In Tomahawk</h4>
+                        <div class="product-meta">40oz • 45-Day Aged</div>
+                        <div class="product-footer"><span class="product-price">$89.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5e?q=80&w=2070&auto=format&fit=crop" alt="Ground Beef">
+                        <div class="quick-add add-to-cart-btn" data-name="Ground Beef">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Beef • Ground</div>
+                        <h4 class="product-name">Grass-Fed Ground</h4>
+                        <div class="product-meta">2lb pack • 85/15</div>
+                        <div class="product-footer"><span class="product-price">$18.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="350">
+                    <div class="product-image">
+                        <span class="product-badge sage">Bundle</span>
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHtUs2mJLymA0kHp8i70FSXauFacQEG5R9vstdxf3KPIZngm9aq0XX4evP0O0HdHOEYhnzuA_XnjxjDp1K4WeJ5Vm6SHkHN4WHmjPDVk1s5z2wQVEc0IaR0CiRA6IpK0rVbB9UlGP0-B3JMV48fEK4NI0C7xaOiCXSqWSqlb9AKtfDCjEZflbbpILFK9rJVHaSyGfUuRzz6hdhyRNQmzuQZ4MO_sLKXsowTURqkIt4X4YIAIkLkBO3gTXqC-1AJ2FrHmfn1mUog9s" alt="Grill Bundle">
+                        <div class="quick-add add-to-cart-btn" data-name="Grill Master Bundle">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Bundle • 12 Cuts</div>
+                        <h4 class="product-name">Grill Master Bundle</h4>
+                        <div class="product-meta">15lb total • Save 20%</div>
+                        <div class="product-footer"><span class="product-price">$120.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1602158572529-3b9411b78769?q=80&w=2070&auto=format&fit=crop" alt="Pork">
+                        <div class="quick-add add-to-cart-btn" data-name="Heritage Pork Chop">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Pork • Heritage</div>
+                        <h4 class="product-name">Heritage Pork Chop</h4>
+                        <div class="product-meta">Bone-In • 14oz</div>
+                        <div class="product-footer"><span class="product-price">$22.00</span></div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="450">
+                    <div class="product-image">
+                        <span class="product-badge sage">Organic</span>
+                        <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=2070&auto=format&fit=crop" alt="Chicken">
+                        <div class="quick-add add-to-cart-btn" data-name="Whole Chicken">+ Quick Add</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">Poultry • Pasture-Raised</div>
+                        <h4 class="product-name">Whole Heritage Chicken</h4>
+                        <div class="product-meta">4lb • Air-Chilled</div>
+                        <div class="product-footer"><span class="product-price">$35.00</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <h4>ButcherShop.</h4>
+                <p style="color: rgba(255,255,255,0.6); max-width: 350px; line-height: 1.8;">Redefining the standard of premium protein through precision, patience, and provenance. Delivered fresh to your door.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Shop</h6>
+                <ul class="list-unstyled">
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="build-box.html">Subscriptions</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Merchandise</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="farmers.html">Our Farmers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="contact.html">Shipping Info</a></li>
+                    <li><a href="contact.html">Returns</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Stay Updated</h6>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem;">Get recipes and exclusive offers.</p>
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button class="btn-primary-custom w-100 justify-content-center" style="padding: 12px;">Subscribe</button>
+            </div>
+        </div>
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+        <div class="d-flex justify-content-between align-items-center" style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+            <span>&copy; 2026 ButcherShop. All rights reserved.</span>
+            <div class="d-flex gap-4">
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Privacy Policy</a>
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 80, duration: 700 });
+        const nav = document.querySelector('.top-navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+        let cartCount = 0;
+        const badge = document.querySelector('.cart-badge-count');
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartCount++;
+                badge.textContent = cartCount;
+                badge.style.transform = 'scale(1.4)';
+                setTimeout(() => badge.style.transform = 'scale(1)', 200);
+                const orig = this.innerHTML;
+                this.innerHTML = '✓ Added';
+                this.style.background = '#28a745';
+                setTimeout(() => { this.innerHTML = orig; this.style.background = ''; }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

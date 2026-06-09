@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Farmers | ButcherShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-paper: #F4F1EA; --text-dark: #1A1A1A; --text-muted: #5A5A5A; --butcher-red: #C8102E; --wood-tone: #8B7355; --sage: #6B8E6B; }
+        * { box-sizing: border-box; }
+        /* ADDED: Margin to account for fixed navbar */
+        body { font-family: 'Inter', sans-serif; background: var(--bg-paper); color: var(--text-dark); overflow-x: hidden; margin: 0; line-height: 1.6; margin-top: 80px; }
+        h1,h2,h3,h4,h5,h6,.navbar-brand { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; }
+        .top-navbar { background: var(--bg-paper); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 1.2rem 3rem; position: fixed; width: 100%; top: 0; z-index: 1050; transition: all 0.3s ease; }
+        .top-navbar .navbar-brand { font-size: 1.8rem; font-weight: 700; color: var(--text-dark) !important; }
+        .top-navbar .nav-link { color: var(--text-dark) !important; font-weight: 500; font-size: 1.05rem; margin: 0 20px; transition: color 0.3s ease; } /* Fixed missing 'color:' */
+        .top-navbar .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled { background: var(--text-dark); padding: 1rem 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .top-navbar.scrolled .navbar-brand { color: #fff !important; }
+        .top-navbar.scrolled .nav-link { color: rgba(255,255,255,0.8) !important; }
+        .top-navbar.scrolled .nav-link:hover { color: var(--butcher-red) !important; }
+        .top-navbar.scrolled .nav-link.active { color: var(--butcher-red) !important; }
+        .top-navbar .navbar-toggler { border-color: var(--text-dark); }
+        .top-navbar .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .top-navbar.scrolled .navbar-toggler { border-color: #fff;}
+        .top-navbar.scrolled .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");}
+        .btn-cart { background: var(--butcher-red); color: #fff; border-radius: 50px; padding: 10px 24px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease; text-decoration: none; }
+        .btn-cart:hover { background: #fff; color: var(--butcher-red); transform: translateY(-2px); }
+        .cart-badge-count { background: #fff; color: var(--butcher-red); font-size: 0.75rem; font-weight: 700; padding: 2px 6px; border-radius: 50%; margin-left: 5px; display: inline-block; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        .farm-hero { width: 100vw; min-height: 65vh; background: linear-gradient(rgba(10,10,10,0.5), rgba(10,10,10,0.7)), url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=2074&auto=format&fit=crop') center/cover fixed; display: flex; align-items: center; padding: 0 6rem; color: #fff; }
+        .farm-hero h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1rem; }
+        .farm-hero p { font-size: 1.2rem; max-width: 600px; opacity: 0.9; margin-bottom: 2rem; }
+        .trace-input { display: flex; gap: 0; max-width: 450px; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.3); }
+        .trace-input input { flex: 1; background: transparent; border: none; padding: 14px 18px; color: #fff; font-size: 1rem; outline: none; }
+        .trace-input input::placeholder { color: rgba(255,255,255,0.6); }
+        .trace-input button { background: var(--butcher-red); color: #fff; border: none; padding: 14px 24px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .trace-input button:hover { background: #fff; color: var(--butcher-red); }
+
+        .farm-grid { width: 100vw; padding: 6rem; background: #fff; }
+        .filter-tabs { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .filter-btn { background: transparent; border: 2px solid #ddd; padding: 10px 22px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
+        
+        .farm-card { background: var(--bg-paper); border-radius: 16px; overflow: hidden; transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; }
+        .farm-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .farm-card img { width: 100%; height: 220px; object-fit: cover; }
+        .farm-card .content { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .farm-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .farm-card .location { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+        .farm-card .badges { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+        .farm-card .badge { background: var(--sage); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .farm-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; flex: 1; }
+        .farm-card .btn-shop { background: transparent; border: 2px solid var(--butcher-red); color: var(--butcher-red); padding: 10px 20px; border-radius: 6px; font-weight: 600; text-align: center; transition: all 0.3s; text-decoration: none; }
+        .farm-card .btn-shop:hover { background: var(--butcher-red); color: #fff; }
+
+        /* Footer Styles (Based on original, simpler version) */
+        footer { width: 100vw; background: var(--text-dark); color: #fff; padding: 4rem 6rem 2rem; }
+        footer h4 { font-size: 2rem; margin-bottom: 1rem; color: #fff; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: none; display: block; padding: 6px 0; transition: all 0.2s ease; }
+        footer a:hover { color: #fff; padding-left: 8px; }
+        footer h6 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--butcher-red); margin-bottom: 1.5rem; font-weight: 600; }
+
+        .newsletter-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--butcher-red);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15);
+        }
+        
+        .btn-primary-custom {
+            background: var(--butcher-red);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+            text-decoration: none;
+        }
+        
+        .btn-primary-custom:hover {
+            background: var(--butcher-red-dark);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(200, 16, 46, 0.25);
+        }
+        
+        /* Tablet Responsive */
+        @media (max-width: 1200px) {
+            .top-navbar { padding: 1.2rem 2rem; } /* Reduced right/left padding */
+            .farm-hero, .farm-grid { padding: 6rem 4rem; } /* Reduced padding */
+            .farm-card img { height: 200px; } /* Slightly smaller image */
+            .farm-card .content { padding: 1.25rem; } /* Slightly smaller padding */
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .top-navbar { padding: 1rem 1.5rem; } /* Further reduced right/left padding */
+            .farm-hero, .farm-grid { padding: 4rem 2rem 2rem; } /* Reduced padding */
+            .farm-grid .row { gap: 2rem; } /* Adjust gap */
+            .farm-item { margin-bottom: 2rem; } /* Add space between cards */
+            .farm-card img { height: 180px; } /* Smaller image */
+            .farm-card .content { padding: 1rem; } /* Smaller padding */
+            .farm-card h3 { font-size: 1.3rem; } /* Smaller heading */
+            .farm-card .location { font-size: 0.85rem; } /* Smaller text */
+            .farm-card p { font-size: 0.9rem; } /* Smaller text */
+            footer { padding: 3rem 2rem 2rem; } /* Adjust footer padding */
+            .row.g-5 > div { margin-bottom: 2rem; } /* Ensure footer columns stack nicely */
+        }
+
+        /* Small Mobile - ONLY applies stacking fix here */
+        @media (max-width: 575.98px) {
+             .farm-hero, .farm-grid { padding: 3rem 1.5rem 1.5rem; } /* Further reduced padding */
+             .farm-hero h1 { font-size: clamp(2.5rem, 7vw, 3.5rem); } /* Smaller title */
+             .farm-hero p { font-size: 1rem; } /* Smaller text */
+             .farm-card img { height: 160px; } /* Even smaller image */
+             .farm-card h3 { font-size: 1.2rem; } /* Smaller heading */
+             .farm-card .btn-shop { padding: 8px 16px; font-size: 0.9rem; } /* Smaller button */
+             /* ADDED: Stack trace input on small mobile only */
+             .trace-input {
+                flex-direction: column; /* Stack input and button vertically */
+                max-width: 100%; /* Ensure full width container */
+                border-radius: 8px; /* Maintain outer radius */
+                overflow: hidden; /* Contain inner radii after wrapping */
+            }
+            .trace-input input {
+                width: 100%; /* Input takes full width */
+                border-radius: 8px 8px 0 0; /* Top corners rounded */
+                padding: 14px; /* Consistent padding */
+            }
+            .trace-input button {
+                width: 100%; /* Button takes full width */
+                border-radius: 0 0 8px 8px; /* Bottom corners rounded */
+                padding: 14px; /* Consistent padding */
+            }
+             footer { padding: 2.5rem 1.5rem 1.5rem; } /* Further adjust footer padding */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">ButcherShop.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aging-room.html">Aging Room</a></li>
+                    <li class="nav-item"><a class="nav-link" href="build-box.html">Build a Box</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="farmers.html">Our Farmers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-cart"><i class="bi bi-bag-fill"></i> Cart <span class="cart-badge-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="farm-hero">
+        <div data-aos="fade-up">
+            <h1>Meet The Farmers</h1>
+            <p>Trace every cut to its source. We partner exclusively with regenerative farms that prioritize animal welfare and land stewardship.</p>
+            <div class="trace-input">
+                <input type="text" id="batch-input" placeholder="Enter batch number (e.g., BS-8842)">
+                <button onclick="traceBatch()">Trace</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="farm-grid">
+        <div class="filter-tabs" data-aos="fade-right">
+            <button class="filter-btn active" data-filter="all">All Farms</button>
+            <button class="filter-btn" data-filter="beef">Beef</button>
+            <button class="filter-btn" data-filter="pork">Pork</button>
+            <button class="filter-btn" data-filter="poultry">Poultry</button>
+        </div>
+
+        <div class="row g-4" id="farm-cards">
+            <div class="col-lg-4 col-md-6 farm-item" data-type="beef" data-aos="fade-up" data-aos-delay="100">
+                <div class="farm-card">
+                    <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=2074&auto=format&fit=crop" alt="Green Valley Ranch">
+                    <div class="content">
+                        <h3>Green Valley Ranch</h3>
+                        <div class="location"><i class="bi bi-geo-alt"></i> Montana, USA</div>
+                        <div class="badges"><span class="badge">Grass-Fed</span><span class="badge">Regenerative</span></div>
+                        <p>Fourth-generation cattle ranchers practicing rotational grazing to restore native prairies and produce exceptionally marbled beef.</p>
+                        <a href="#" class="btn-shop">Shop This Farm</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 farm-item" data-type="pork" data-aos="fade-up" data-aos-delay="200">
+                <div class="farm-card">
+                    <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?q=80&w=2073&auto=format&fit=crop" alt="Oakwood Pastures">
+                    <div class="content">
+                        <h3>Oakwood Pastures</h3>
+                        <div class="location"><i class="bi bi-geo-alt"></i> Vermont, USA</div>
+                        <div class="badges"><span class="badge">Forest-Raised</span><span class="badge">Non-GMO</span></div>
+                        <p>Heritage breed pigs raised in open woodlands. Acorn-rich diet yields deeply flavored, well-marbled pork prized by chefs.</p>
+                        <a href="#" class="btn-shop">Shop This Farm</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 farm-item" data-type="poultry" data-aos="fade-up" data-aos-delay="300">
+                <div class="farm-card">
+                    <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?q=80&w=2070&auto=format&fit=crop" alt="Sunrise Coop">
+                    <div class="content">
+                        <h3>Sunrise Coop</h3>
+                        <div class="location"><i class="bi bi-geo-alt"></i> Oregon, USA</div>
+                        <div class="badges"><span class="badge">Pasture-Raised</span><span class="badge">Organic Feed</span></div>
+                        <p>Slow-growth poultry raised on sun-drenched pastures. Higher omega-3s, firmer texture, and unmistakably rich flavor.</p>
+                        <a href="#" class="btn-shop">Shop This Farm</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <h4>ButcherShop.</h4>
+                <p style="color: rgba(255,255,255,0.6); max-width: 350px; line-height: 1.8;">Redefining the standard of premium protein through precision, patience, and provenance. Delivered fresh to your door.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Shop</h6>
+                <ul class="list-unstyled">
+                    <li><a href="shop.html">All Products</a></li>
+                    <li><a href="build-box.html">Subscriptions</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Merchandise</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Company</h6>
+                <ul class="list-unstyled">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="farmers.html">Our Farmers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Support</h6>
+                <ul class="list-unstyled">
+                    <li><a href="contact.html">Shipping Info</a></li>
+                    <li><a href="contact.html">Returns</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6>Stay Updated</h6>
+                <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem;">Get recipes and exclusive offers.</p>
+                <input type="email" class="newsletter-input" placeholder="Your email address">
+                <button class="btn-primary-custom w-100 justify-content-center" style="padding: 12px;">Subscribe</button>
+            </div>
+        </div>
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+        <div class="d-flex justify-content-between align-items-center" style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+            <span>&copy; 2026 ButcherShop. All rights reserved.</span>
+            <div class="d-flex gap-4">
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Privacy Policy</a>
+                <a href="#" style="color: rgba(255,255,255,0.4); padding: 0;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 80, duration: 700 });
+        const nav = document.querySelector('.top-navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const farmItems = document.querySelectorAll('.farm-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                farmItems.forEach(item => {
+                    item.style.display = (filter === 'all' || item.dataset.type === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Batch Trace Mock
+        function traceBatch() {
+            const input = document.getElementById('batch-input').value.trim();
+            if (!input) return alert('Please enter a batch number.');
+            alert(`✅ Batch ${input.toUpperCase()} traced to:\n📍 Green Valley Ranch, Montana\n🐄 Lot #442 | Harvested: May 12, 2026\n🌿 100% Grass-Fed & Regenerative Certified`);
+        }
+
+        // Cart Logic
+        let cartCount = 0;
+        const badge = document.querySelector('.cart-badge-count');
+        document.querySelectorAll('.btn-cart').forEach(btn => {
+            btn.addEventListener('click', e => e.preventDefault());
+        });
+        document.querySelectorAll('.btn-shop').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartCount++;
+                badge.textContent = cartCount;
+                badge.style.transform = 'scale(1.4)';
+                setTimeout(() => badge.style.transform = 'scale(1)', 200);
+                const orig = this.textContent;
+                this.textContent = 'Added ✓';
+                this.style.background = '#28a745';
+                this.style.color = '#fff';
+                this.style.borderColor = '#28a745';
+                setTimeout(() => { this.textContent = orig; this.style.background = ''; this.style.color = ''; this.style.borderColor = ''; }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
